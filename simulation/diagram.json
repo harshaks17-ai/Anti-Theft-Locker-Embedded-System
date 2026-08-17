@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Student - Anti-Theft Locker System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0 },
+    { "type": "wokwi-membrane-keypad", "id": "keypad", "top": 250, "left": 220, "rotate": 90 },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": 0, "left": 320, "attrs": { "pins": "i2c", "background": "blue", "color": "white" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 180, "left": 0 },
+    { "type": "wokwi-buzzer", "id": "buzzer", "top": 360, "left": 220 },
+    { "type": "wokwi-resistor", "id": "r1", "top": 340, "left": 0, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 340, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-led", "id": "greenLed", "top": 430, "left": 0, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "redLed", "top": 430, "left": 150, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    ["uno:9", "keypad:R1", "green", []],
+    ["uno:8", "keypad:R2", "green", []],
+    ["uno:7", "keypad:R3", "green", []],
+    ["uno:6", "keypad:R4", "green", []],
+    ["uno:5", "keypad:C1", "blue", []],
+    ["uno:4", "keypad:C2", "blue", []],
+    ["uno:3", "keypad:C3", "blue", []],
+    ["uno:2", "keypad:C4", "blue", []],
+    ["uno:GND.1", "lcd:GND", "black", []],
+    ["uno:5V", "lcd:VCC", "red", []],
+    ["uno:A4", "lcd:SDA", "green", []],
+    ["uno:A5", "lcd:SCL", "green", []],
+    ["uno:10", "servo:PWM", "orange", []],
+    ["uno:5V", "servo:V+", "red", []],
+    ["uno:GND.1", "servo:GND", "black", []],
+    ["uno:11", "buzzer:2", "orange", []],
+    ["uno:GND.1", "buzzer:1", "black", []],
+    ["uno:12", "r1:1", "green", []],
+    ["r1:2", "greenLed:A", "green", []],
+    ["greenLed:C", "uno:GND.1", "black", []],
+    ["uno:13", "r2:1", "green", []],
+    ["r2:2", "redLed:A", "green", []],
+    ["redLed:C", "uno:GND.1", "black", []]
+  ]
+}

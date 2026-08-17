@@ -1,0 +1,16 @@
+# Ignore OS / editor noise
+.DS_Store
+Thumbs.db
+*.lnk
+
+# Ignore compiled Arduino artifacts
+*.hex
+*.elf
+*.bin
+*.map
+build/
+
+# Ignore local IDE settings
+.vscode/
+.idea/
+*.tmp
